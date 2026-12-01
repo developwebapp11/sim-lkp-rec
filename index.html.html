@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1E40AF" />
+  <title>SIM-LKP Rahma Education Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#EFF6FF', 100: '#DBEAFE', 600: '#1D4ED8', 700: '#1E40AF', 800: '#1E3A8A' },
+            emeraldBrand: { 50: '#ECFDF5', 600: '#059669', 700: '#047857' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F8FAFC] font-sans antialiased transition-colors duration-200">
+
+  <div id="offline-banner" class="hidden fixed top-0 left-0 right-0 z-[10000] bg-amber-600 text-white text-center text-xs font-semibold py-1.5 px-4 shadow">
+    Mode Offline — Menampilkan data cache lokal. Perubahan menunggu koneksi kembali.
+  </div>
+
+  <div id="sync-pill" class="hidden fixed bottom-20 lg:bottom-5 right-4 z-[9985] items-center gap-2 bg-slate-900/90 dark:bg-slate-800 text-white px-3.5 py-2 rounded-full shadow-lg border border-slate-700 text-xs font-medium">
+    <span class="w-3 h-3 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></span>
+    <span id="sync-pill-text">Menyinkronkan...</span>
+  </div>
+
+  <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <div id="global-loader" class="hidden fixed inset-0 z-[9990] bg-slate-900/35 backdrop-blur-sm items-center justify-center">
+    <div class="bg-white dark:bg-slate-800 px-5 py-4 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 flex items-center gap-3">
+      <div class="w-5 h-5 border-2 border-brand-700 border-t-transparent rounded-full animate-spin"></div>
+      <span id="loader-text" class="text-sm font-medium">Memproses data...</span>
+    </div>
+  </div>
+
+  <div id="modal-root" class="hidden fixed inset-0 z-[9980] bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div id="modal-card" class="bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-2xl overflow-hidden my-auto"></div>
+  </div>
+
+  <div id="app" class="min-h-screen"></div>
+  <div id="print-area" class="hidden print:block"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
